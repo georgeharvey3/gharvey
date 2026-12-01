@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gharvey",
+  "compatibility_date": "2026-11-01",
+  // Static assets only: the Worker serves the pre-rendered build output.
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    { "pattern": "gharvey.dev", "custom_domain": true }
+  ]
+}

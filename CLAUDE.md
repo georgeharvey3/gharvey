@@ -1,3 +1,7 @@
+## Purpose
+
+This repo holds the Listing at `https://gharvey.dev`. The Listing shows one card for each Project. Each Project has its own repo, its own deploy, and its own Subdomain. The Project entries are in `src/projects.ts`. UI strings are in `src/copy.ts`.
+
 ## Agent skills
 
 ### Issue tracker

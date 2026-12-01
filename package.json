@@ -1,0 +1,28 @@
+{
+  "name": "gharvey",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && vitest run",
+    "build": "npm test && vite build && vite build --ssr src/entry-server.tsx --outDir build-ssr && node scripts/prerender.js",
+    "preview": "wrangler dev"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxc-parser": "^0.161.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-imagetools": "^12.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}
