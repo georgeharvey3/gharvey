@@ -8,5 +8,8 @@
   },
   "routes": [
     { "pattern": "gharvey.dev", "custom_domain": true }
-  ]
+  ],
+  // A branch that is not main runs `npx wrangler preview`, which refuses to run without this
+  // block. The Worker has no bindings or vars, so the block stays empty.
+  "previews": {}
 }
