@@ -11,7 +11,7 @@ The Listing of all live Projects at `https://gharvey.dev`.
 
 The order of the entries is the display order. To remove a Project, delete its entry and its Screenshot.
 
-The build fails if a field or a Screenshot is missing. The build also fails if a Subdomain is not a valid DNS label or is used by two Projects.
+The build fails if a field is missing or empty, or if a Screenshot is missing. The build also fails if a Subdomain is not a valid DNS label or is used by two Projects.
 
 ## Commands
 

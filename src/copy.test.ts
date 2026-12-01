@@ -4,8 +4,8 @@ import { parseSync } from "oxc-parser";
 import { describe, expect, it } from "vitest";
 
 const SRC = import.meta.dirname;
-// copy.ts holds the UI copy. projects.ts holds site data, which is not copy.
-const ALLOWED = new Set(["copy.ts", "projects.ts"]);
+// Only JSX in .tsx files reaches the screen. copy.ts holds the UI copy, and projects.ts holds
+// Project data, which is not copy. Neither is a .tsx file, so the scan skips both.
 // JSX attributes whose value a user reads or hears.
 const PROSE_ATTRIBUTES = new Set(["alt", "title", "aria-label", "aria-description", "placeholder", "label"]);
 const HAS_LETTER = /\p{L}/u;
@@ -53,7 +53,7 @@ function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) return sourceFiles(path);
-    return /\.tsx$/.test(entry.name) && !ALLOWED.has(entry.name) ? [path] : [];
+    return entry.name.endsWith(".tsx") ? [path] : [];
   });
 }
 

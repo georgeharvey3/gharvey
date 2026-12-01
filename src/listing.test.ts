@@ -36,6 +36,10 @@ describe("render", () => {
     expect(() => render([project("a1-" + "b".repeat(60))])).not.toThrow();
   });
 
+  it.each(["name", "description"] as const)("throws on an empty %s", (field) => {
+    expect(() => render([{ ...project("weather"), [field]: " " }])).toThrow(field);
+  });
+
   it("throws when two Projects share a Subdomain", () => {
     expect(() => render([project("weather"), project("atlas"), project("weather")])).toThrow(/weather/);
   });

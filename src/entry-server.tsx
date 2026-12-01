@@ -11,7 +11,9 @@ const DNS_LABEL = /^(?!-)[a-z0-9-]{1,63}(?<!-)$/;
 
 function validate(projects: Project[]): void {
   const seen = new Set<string>();
-  for (const { subdomain } of projects) {
+  for (const { subdomain, name, description } of projects) {
+    if (!name.trim()) throw new Error(`Project ${JSON.stringify(subdomain)} has an empty name`);
+    if (!description.trim()) throw new Error(`Project ${JSON.stringify(subdomain)} has an empty description`);
     if (!DNS_LABEL.test(subdomain)) {
       throw new Error(`Subdomain ${JSON.stringify(subdomain)} is not a valid DNS label`);
     }
