@@ -2,6 +2,7 @@ import type { Project } from "./project";
 import hanlearn from "./screenshots/hanlearn.png?screenshot";
 import albionAdventureLand from "./screenshots/albion-adventure-land.png?screenshot";
 import shapeNoteExplorer from "./screenshots/shape-note-explorer.png?screenshot";
+import geotracks from "./screenshots/geotracks.png?screenshot";
 
 // Every live Project, in display order. README.md gives the steps to add or remove one.
 // An entry looks like this:
@@ -23,7 +24,13 @@ export const projects: Project[] = [
   {
     name: "The Sacred Harp Explorer",
     subdomain: "shape-note-explorer",
-    description: "Browse, search and find similar songs across five shape-note tunebooks.",
+    description: "Browse, search and find similar songs across four shape-note tunebooks.",
     screenshot: shapeNoteExplorer,
+  },
+  {
+    name: "GeoTracks",
+    subdomain: "geotracks",
+    description: "Hear a short music clip and guess which country it comes from.",
+    screenshot: geotracks,
   },
 ];
