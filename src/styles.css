@@ -1,6 +1,6 @@
 /* Hallmark · shape: Contents (kept order, one ruled row per Project) · genre: editorial · theme: Editorial (deal 1/3, seed personal-listing-small-web-8cae·6b8942c8·2026-12-10·r0) · redesign: full
  * hero: masthead, the condensed heading under the heavy rule · nav: a wordmark · footer: none, the page has no footer content · imagery: the product (each Project's Screenshot) · signature: the condensed contents page
- * axes: light/display-condensed/chromatic-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light/display-condensed/chromatic-green · posture: restrained · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, three rows is a thin page; the rows carry the Screenshots at full column width so the page still has mass */
 /* Hallmark · waive 44a · the rows start under the masthead on the first screen · the masthead is a page head, not a centred hero */
 /* Hallmark · waive 79 · the first row and its Screenshot fill the space under the masthead · the linter reads the masthead alone as the hero */
@@ -9,6 +9,7 @@
 
 body {
   color: var(--color-ink-2);
+  font-weight: var(--body-weight, 400);
   font-optical-sizing: auto;
   font-variant-numeric: oldstyle-nums;
 }
