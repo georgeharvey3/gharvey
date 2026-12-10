@@ -5,25 +5,29 @@ function projectUrl(subdomain: string): string {
   return `https://${subdomain}.gharvey.dev`;
 }
 
-// Matches the grid in styles.css: 1 column, 2 columns from 44rem, 3 columns from 65.5rem, capped at 72rem.
-const SIZES = "(min-width: 72rem) 23rem, (min-width: 65.5rem) 33vw, (min-width: 44rem) 50vw, 100vw";
-// Cards in the first row load at once. Later cards wait until they are near the viewport.
-const EAGER_CARDS = 3;
+// Matches the rows in styles.css: the Screenshot takes the last of three columns, or the full
+// width under 48rem. The container caps at 1296px, which puts the column near 30rem.
+const SIZES = "(min-width: 81rem) 30rem, (min-width: 48rem) 45vw, 100vw";
+// The first rows load at once. Later rows wait until they are near the viewport.
+const EAGER_ROWS = 2;
 
-function Card({ project, eager }: { project: Project; eager: boolean }) {
+function Row({ project, index }: { project: Project; index: number }) {
   const { img, sources } = project.screenshot;
   return (
     <li>
-      <a className="card" href={projectUrl(project.subdomain)}>
-        <picture>
+      <a className="row" href={projectUrl(project.subdomain)}>
+        <span className="row-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <div className="row-text">
+          <h2>{project.name}</h2>
+          <p>{project.description}</p>
+        </div>
+        <picture className="row-shot">
           {Object.entries(sources).map(([format, srcSet]) => (
             <source key={format} type={`image/${format}`} srcSet={srcSet} sizes={SIZES} />
           ))}
           {/* The name and description beside the image carry the meaning, so the image is decorative. */}
-          <img src={img.src} width={img.w} height={img.h} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+          <img src={img.src} width={img.w} height={img.h} alt="" loading={index < EAGER_ROWS ? "eager" : "lazy"} decoding="async" />
         </picture>
-        <h2>{project.name}</h2>
-        <p>{project.description}</p>
       </a>
     </li>
   );
@@ -31,13 +35,16 @@ function Card({ project, eager }: { project: Project; eager: boolean }) {
 
 export function Listing({ projects }: { projects: Project[] }) {
   return (
-    <main>
-      <h1>{copy.listing.heading}</h1>
-      <ul className="grid">
+    <main className="listing">
+      <header className="masthead">
+        <span className="wordmark">{copy.listing.title}</span>
+        <h1>{copy.listing.heading}</h1>
+      </header>
+      <ol className="rows">
         {projects.map((project, index) => (
-          <Card key={project.subdomain} project={project} eager={index < EAGER_CARDS} />
+          <Row key={project.subdomain} project={project} index={index} />
         ))}
-      </ul>
+      </ol>
     </main>
   );
 }
