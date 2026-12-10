@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     name: "The Sacred Harp Explorer",
     subdomain: "shape-note-explorer",
-    description: "Browse, search and find similar songs across five shape-note tunebooks.",
+    description: "Browse, search and find similar songs across four shape-note tunebooks.",
     screenshot: shapeNoteExplorer,
   },
   {
