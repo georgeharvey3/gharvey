@@ -1,4 +1,5 @@
 import type { Project } from "./project";
+import hanlearn from "./screenshots/hanlearn.png?screenshot";
 import albionAdventureLand from "./screenshots/albion-adventure-land.png?screenshot";
 import shapeNoteExplorer from "./screenshots/shape-note-explorer.png?screenshot";
 
@@ -7,6 +8,12 @@ import shapeNoteExplorer from "./screenshots/shape-note-explorer.png?screenshot"
 //   import weather from "./screenshots/weather.png?screenshot";
 //   { name: "Weather", subdomain: "weather", description: "One line.", screenshot: weather },
 export const projects: Project[] = [
+  {
+    name: "HanLearn",
+    subdomain: "hanlearn",
+    description: "Learn Chinese vocabulary with spaced repetition and a daily chengyu challenge.",
+    screenshot: hanlearn,
+  },
   {
     name: "Albion Adventure Land",
     subdomain: "albion-adventure-land",
