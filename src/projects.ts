@@ -22,7 +22,7 @@ export const projects: Project[] = [
     screenshot: albionAdventureLand,
   },
   {
-    name: "The Sacred Harp Explorer",
+    name: "Shape Note Explorer",
     subdomain: "shape-note-explorer",
     description: "Browse, search and find similar songs across four shape-note tunebooks.",
     screenshot: shapeNoteExplorer,
